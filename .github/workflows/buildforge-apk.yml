@@ -57,7 +57,7 @@ jobs:
           dependencies { implementation("androidx.appcompat:appcompat:1.7.0") }
           EOF
           cat <<'EOF' > _apk_host/app/src/main/res/values/strings.xml
-          <resources><string name="app_name">ANESTY_RACING_V1</string></resources>
+          <resources><string name="app_name">ANESTY_RACING_V2_COMPATIBLE</string></resources>
           EOF
           cat <<'EOF' > _apk_host/app/src/main/AndroidManifest.xml
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">

@@ -1,22 +1,12 @@
-ANESTY RACING — VERSION 1.0
+ANESTY RACING — VERSION 2 COMPATIBLE
 
-CONTENU
-- index.html : page du jeu
-- style.css : apparence et commandes
-- game.js : fonctionnement du jeu
+Importer ce ZIP dans Anesty Build comme projet Web HTML/CSS/JS.
+Garder les trois fichiers à la racine : index.html, style.css, game.js.
 
-COMMENT JOUER SUR ANDROID
-1. Extrais le ZIP dans un dossier.
-2. Ouvre index.html avec Chrome.
-3. Appuie sur DÉMARRER LA COURSE.
-4. Utilise les boutons ◀ et ▶ pour changer de voie.
-5. Évite les voitures et récupère les pièces.
+Pour tester : extraire le ZIP puis ouvrir index.html avec Chrome.
+Commandes mobile : boutons gauche/droite.
+Commandes PC : flèches ou A/D. Pause : espace ou Échap.
 
-COMMENT JOUER SUR ORDINATEUR
-- Flèches gauche/droite ou touches A/D.
-- Espace ou Échap pour mettre en pause.
-
-Le jeu fonctionne hors ligne dans un navigateur moderne.
-Le record est enregistré sur l'appareil via le stockage local du navigateur.
-
-Note : ceci est une première version 2D jouable, pas encore une application APK.
+Le jeu fonctionne hors ligne dans un navigateur Android récent.
+Le record est enregistré localement.
+Cette archive contient le jeu Web, pas un APK déjà compilé.
