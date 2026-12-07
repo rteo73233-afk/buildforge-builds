@@ -1,8 +1,7 @@
-name: BuildForge Web-to-APK
+name: Anesty Build Web-to-APK
 
 on:
   push:
-    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
@@ -14,6 +13,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: android-actions/setup-android@v3
       - name: Scaffold Android WebView Host
         run: |
           mkdir -p _apk_host/app/src/main/assets/www
@@ -101,7 +101,7 @@ jobs:
           gradle-version: '8.9'
       - name: Compile WebView APK
         working-directory: _apk_host
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: buildforge-apk
