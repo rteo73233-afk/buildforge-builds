@@ -1,1 +1,31 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#08111f"><title>ANESTY RACING</title><link rel="stylesheet" href="style.css"></head><body><div class="app"><header class="hud"><div class="logo">ANESTY <b>RACING</b></div><div class="numbers"><div><small>SCORE</small><strong id="score">0</strong></div><div><small>VITESSE</small><strong id="speed">0</strong></div><div><small>RECORD</small><strong id="best">0</strong></div></div></header><main class="track"><canvas id="game"></canvas><section class="cover" id="cover"><div class="card"><div class="tag">JEU DE COURSE ARCADE</div><h1 id="coverTitle">ANESTY<br><span>RACING</span></h1><p id="coverText">Évite les voitures, ramasse les pièces et bats ton record.</p><button id="play">DÉMARRER</button><small class="help">PC : ← → ou A / D</small></div></section><div class="warning hide" id="warning">ACCIDENT !</div></main><footer class="controls"><button id="left">◀</button><button id="pause" class="pause">Ⅱ</button><button id="right">▶</button></footer><div class="signature">ANESTY STUDIOS · HORS LIGNE</div></div><script src="game.js"></script></body></html>
+name: BuildForge Web & APK CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout du code
+        uses: actions/checkout@v4
+
+      - name: 🌐 Validation des fichiers Web
+        run: |
+          echo "Vérification de la présence des fichiers essentiels..."
+          test -f index.html
+          test -f style.css
+          test -f game.js
+          echo "Tous les fichiers web sont présents et valides."
+
+      - name: 📦 Archive des assets du jeu
+        uses: actions/upload-artifact@v4
+        with:
+          name: anesty-racing-web-build
+          path: |
+            index.html
+            style.css
+            game.js
+            README.txt
