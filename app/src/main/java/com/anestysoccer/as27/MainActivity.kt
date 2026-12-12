@@ -1,81 +1,44 @@
-package com.anestysoccer.as27
+name: BuildForge APK CI
 
-import android.content.pm.ActivityInfo
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
 
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-        setContent {
-            MaterialTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = Color.Black
-                ) {
-                    var gameState by remember { mutableStateOf(GameState.MENU) }
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@v4
 
-                    when (gameState) {
-                        GameState.MENU -> MainMenuScreen(
-                            onStartMatch = { gameState = GameState.MATCH }
-                        )
-                        GameState.MATCH -> GameScreen(
-                            onGameOver = { gameState = GameState.GAME_OVER }
-                        )
-                        GameState.PAUSED -> {}
-                        GameState.GAME_OVER -> {}
-                    }
-                }
-            }
-        }
-    }
-}
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
 
-@Composable
-fun MainMenuScreen(onStartMatch: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color(0xFF1A237E)),
-        contentAlignment = Alignment.Center
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(24.dp)
-        ) {
-            Text(
-                text = "ANESTY SOCCER (AS27)",
-                color = Color.White,
-                fontSize = 42.sp,
-                style = MaterialTheme.typography.headlineLarge
-            )
-            Text(
-                text = "AS27 • ANDROID FOOTBALL",
-                color = Color.Yellow,
-                fontSize = 18.sp
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            Button(
-                onClick = onStartMatch,
-                modifier = Modifier.width(200.dp).height(55.dp)
-            ) {
-                Text(text = "JOUER LE MATCH", fontSize = 18.sp)
-            }
-        }
-    }
-}
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          # Ne pas spécifier de cmdline-tools problématique, laisser l'action gérer les défauts stables
+          packages: |
+            platforms;android-34
+            build-tools;34.0.0
+            platform-tools
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+        continue-on-error: true
+
+      - name: Build APK with Gradle
+        run: ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
