@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "AnestySoccerAS27"
+rootProject.name = "buildforge-builds"
 include(":app")
